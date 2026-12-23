@@ -96,7 +96,7 @@ export async function fetchAllRows(query: TableQuery): Promise<DatabridgeRow[]> 
   const rows: DatabridgeRow[] = []
   let lastId: number | null = null
 
-  for (;;) {
+  while (true) {
     const where = lastId === null ? query.where : `(${query.where}) AND objectid > ${lastId}`
     const page = await fetchPage(query.table, where)
     for (const row of page) {
